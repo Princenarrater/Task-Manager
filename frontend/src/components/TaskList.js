@@ -13,7 +13,7 @@ const TaskList = () => {
   const [showForm, setShowForm] = useState(false);
 
   // Fetch tasks
-  const fetchTasks = async () => {
+  const fetchTasks = useCallback(async () => {
     setLoading(true);
     try {
       const params = {};
@@ -28,11 +28,11 @@ const TaskList = () => {
     } finally {
       setLoading(false);
     }
-  };
+  },[filter]);
 
   useEffect(() => {
     fetchTasks();
-  }, [filter]);
+  }, [fetchTasks]);
 
   const handleTaskCreated = () => {
     setEditingTask(null);
